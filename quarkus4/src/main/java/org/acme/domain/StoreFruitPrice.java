@@ -14,8 +14,6 @@ import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 
-import org.hibernate.annotations.Cache;
-import org.hibernate.annotations.CacheConcurrencyStrategy;
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
 
@@ -29,7 +27,6 @@ public class StoreFruitPrice {
   @ManyToOne(fetch = FetchType.EAGER, optional = false)
   @JoinColumn(name = "store_id", nullable = false)
   @Fetch(FetchMode.SELECT)
-  @Cache(usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE)
   private Store store;
 
   @MapsId("fruitId")
