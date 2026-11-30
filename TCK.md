@@ -137,7 +137,7 @@ Convenience constructor: `(Store store, Fruit fruit)` — extracts IDs with null
 | Field | Type | Annotations |
 |-------|------|-------------|
 | `id` | `StoreFruitPriceId` | `@EmbeddedId`, **`@JsonIgnore`** |
-| `store` | `Store` | `@MapsId("storeId")`, `@ManyToOne(fetch = EAGER, optional = false)`, `@JoinColumn(name = "store_id", nullable = false)`, `@Fetch(FetchMode.SELECT)`, `@Cache(usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE)` |
+| `store` | `Store` | `@MapsId("storeId")`, `@ManyToOne(fetch = EAGER, optional = false)`, `@JoinColumn(name = "store_id", nullable = false)`, `@Fetch(FetchMode.SELECT)` |
 | `fruit` | `Fruit` | `@MapsId("fruitId")`, `@ManyToOne(fetch = LAZY, optional = false)`, `@JoinColumn(name = "fruit_id", nullable = false)`, **`@JsonIgnore`** |
 | `price` | `BigDecimal` | `@NotNull`, `@DecimalMin(value = "0.00", message = "Price must be >= 0")`, `@Digits(integer = 10, fraction = 2)`, `@Column(nullable = false, precision = 12, scale = 2)` |
 
