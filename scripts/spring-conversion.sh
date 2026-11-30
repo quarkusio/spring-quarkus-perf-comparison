@@ -29,7 +29,11 @@ if [[ "$OUTPUT_DIR" =~ ^quarkus([0-9]+)-spring([0-9]*)-compatibility$ ]]; then
 elif [[ "$OUTPUT_DIR" =~ ^springboot([0-9]+)$ ]]; then
     QUARKUS_DIR="quarkus${BASH_REMATCH[1]}"
     SPRING_DIR="$OUTPUT_DIR"
+    # The compatibility module is quarkus<M>-spring<M>-compatibility, except for Quarkus 3 (quarkus3-spring-compatibility)
     COMPAT_DIR="quarkus${BASH_REMATCH[1]}-spring${BASH_REMATCH[1]}-compatibility"
+    if [ ! -d "$COMPAT_DIR" ]; then
+        COMPAT_DIR="quarkus${BASH_REMATCH[1]}-spring-compatibility"
+    fi
 else
     echo "Error: Unsupported output directory '${OUTPUT_DIR}'. Use quarkus<N>-spring<M>-compatibility or springboot<M>" >&2
     exit 1
