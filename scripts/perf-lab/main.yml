@@ -16,9 +16,9 @@ states:
   config.units.load.errors.requestTimeouts: absolute number
 
   config.jvm.home: #/path/to/java
-  config.jvm.version: 25.0.2-tem
+  config.jvm.version: 25.0.5.1+2-tem
   config.jvm.graalvm.home: #/path/to/graalvm
-  config.jvm.graalvm.version: 25.0.2-graalce
+  config.jvm.graalvm.version: 25.6.5.1-graalce
 
   config.quarkus3.version: #3.40.1.2
   config.quarkus4.version: #4.0.0.CR1
