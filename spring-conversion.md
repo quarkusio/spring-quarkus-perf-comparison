@@ -22,7 +22,7 @@ Although everything is working in dev mode, if you look at the `application.yml`
 There's no Quarkus database configured. In dev mode, that's fine, because Quarkus auto-starts one as a dev service, but that won't work in prod mode.
 So we need to fill in config.
 
-1. Copy the Quarkus config over to the Spring app: `cp ./quarkus3/src/main/resources/application.yml ./springboot3/src/main/resources/application.yml`
+1. Copy the Quarkus config over to the Spring app: `cp ./quarkus3/src/main/resources/application.yml ./springboot3/src/main/resources/application.yml`, and delete the Spring profile-specific config: `rm ./springboot3/src/main/resources/application-*.yml`
 2. Build the app `(cd springboot3; ./mvnw clean package)` (don't forget the clean)
 3. Run the stress tests: `./scripts/stress.sh springboot3/target/quarkus-app/quarkus-run.jar`
 

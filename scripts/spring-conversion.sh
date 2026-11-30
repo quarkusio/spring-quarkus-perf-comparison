@@ -129,6 +129,8 @@ echo ""
 # Section 2: Prod Mode Configuration
 echo -e "${YELLOW}Step 9: Copying Quarkus config for prod mode...${NC}"
 cp "./${QUARKUS_DIR}/src/main/resources/application.yml" "${OUTPUT_DIR}/src/main/resources/application.yml"
+# Spring profile-specific config (e.g. application-virtual.yml, used by the virtual Maven profile) doesn't apply to Quarkus
+rm -f "${OUTPUT_DIR}"/src/main/resources/application-*.yml
 echo -e "${GREEN}✓ Copied application.yml${NC}"
 echo ""
 
