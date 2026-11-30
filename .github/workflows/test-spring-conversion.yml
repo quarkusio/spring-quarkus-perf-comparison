@@ -28,10 +28,18 @@ on:
   workflow_dispatch:
 
 jobs:
-  test-conversion-default:
-    name: Test conversion (default output)
+  test-conversion:
+    name: Test conversion (${{ matrix.conversion.description }})
     runs-on: ubuntu-latest
-    
+    strategy:
+      fail-fast: false
+      matrix:
+        conversion:
+          - { description: 'springboot3 → quarkus3-spring-compatibility, default', args: '', build-dir: quarkus3-spring-compatibility }
+          - { description: 'springboot4 → quarkus4-spring4-compatibility', args: quarkus4-spring4-compatibility, build-dir: quarkus4-spring4-compatibility }
+          - { description: 'springboot3 in place', args: springboot3, build-dir: springboot3 }
+          - { description: 'springboot4 in place', args: springboot4, build-dir: springboot4 }
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -43,91 +51,13 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Run spring-conversion.sh script (default output)
+      - name: Run spring-conversion.sh script (${{ matrix.conversion.description }})
         run: |
           chmod +x scripts/spring-conversion.sh
-          ./scripts/spring-conversion.sh
+          ./scripts/spring-conversion.sh ${{ matrix.conversion.args }}
 
       - name: Verify build with mvn install
+        working-directory: ${{ matrix.conversion.build-dir }}
         run: |
-          cd quarkus3-spring-compatibility
-          ./mvnw install
-          echo "✅ Maven install completed successfully!"
-
-  test-conversion-quarkus4-default:
-    name: Test conversion (quarkus4-spring4-compatibility output)
-    runs-on: ubuntu-latest
-    
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v6.3.0
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-          cache: maven
-
-      - name: Run spring-conversion.sh script (quarkus4-spring4-compatibility output)
-        run: |
-          chmod +x scripts/spring-conversion.sh
-          ./scripts/spring-conversion.sh quarkus4-spring4-compatibility
-
-      - name: Verify build with mvn install
-        run: |
-          cd quarkus4-spring4-compatibility
-          ./mvnw install
-          echo "✅ Maven install completed successfully!"
-
-  test-conversion-springboot3:
-    name: Test conversion (in place output)
-    runs-on: ubuntu-latest
-    
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v6.3.0
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-          cache: maven
-
-      - name: Run spring-conversion.sh script (springboot3 output)
-        run: |
-          chmod +x scripts/spring-conversion.sh
-          ./scripts/spring-conversion.sh springboot3
-
-      - name: Verify build with mvn install
-        run: |
-          cd springboot3
-          ./mvnw install
-          echo "✅ Maven install completed successfully!"
-
-  test-conversion-springboot4:
-    name: Test conversion (in place output)
-    runs-on: ubuntu-latest
-    
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v6.3.0
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-          cache: maven
-
-      - name: Run spring-conversion.sh script (springboot4 output)
-        run: |
-          chmod +x scripts/spring-conversion.sh
-          ./scripts/spring-conversion.sh springboot4
-
-      - name: Verify build with mvn install
-        run: |
-          cd springboot4
           ./mvnw install
           echo "✅ Maven install completed successfully!"
