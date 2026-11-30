@@ -132,20 +132,20 @@ states:
       logFileStartedRegex: ".*quarkus4.+started in.*"
     - name: quarkus4-virtual
       type: jvm
-      dir: ${{QUARKUS4_VIRTUAL_DIR}}
+      dir: ${{QUARKUS4_DIR}}
       updateScript: update-quarkus-version
       updateVersion: ${{config.quarkus4.version}}
       buildRequiresTestServices: false
-      buildCmd: "${{APP_CMD_PREFIX}} ./mvnw ${{config.quarkus.build_config_args}} clean package -DskipTests"
+      buildCmd: "${{APP_CMD_PREFIX}} ./mvnw ${{config.quarkus.build_config_args}} clean package -DskipTests -Pvirtual"
       runCmd: "${{BASE_JAVA_CMD}} -jar ${{RUNTIME_BUILD_DIR}}/quarkus-app/quarkus-run.jar"
       logFileStartedRegex: ".*quarkus4.+started in.*"
     - name: quarkus4-virtual-leyden
       type: jvm
-      dir: ${{QUARKUS4_VIRTUAL_DIR}}
+      dir: ${{QUARKUS4_DIR}}
       updateScript: update-quarkus-version
       updateVersion: ${{config.quarkus4.version}}
       buildRequiresTestServices: false
-      buildCmd: "${{APP_CMD_PREFIX}} ./mvnw ${{config.quarkus.build_config_args}} clean verify -Dquarkus.package.jar.aot.enabled=true -Dsurefire.excludes='**/*'"
+      buildCmd: "${{APP_CMD_PREFIX}} ./mvnw ${{config.quarkus.build_config_args}} clean verify -Dquarkus.package.jar.aot.enabled=true -Pvirtual -Dsurefire.excludes='**/*'"
       runCmd: "${{BASE_JAVA_CMD}} -XX:AOTCache=${{RUNTIME_BUILD_DIR}}/quarkus-app/app.aot -jar ${{RUNTIME_BUILD_DIR}}/quarkus-app/quarkus-run.jar"
       logFileStartedRegex: ".*quarkus4.+started in.*"
     - name: quarkus4-native
@@ -281,7 +281,6 @@ scripts:
     - set-state: RUN.QUARKUS3_DIR ${{PROJ_REPO_DIR}}/quarkus3
     - set-state: RUN.QUARKUS3_VIRTUAL_DIR ${{PROJ_REPO_DIR}}/quarkus3-virtual
     - set-state: RUN.QUARKUS4_DIR ${{PROJ_REPO_DIR}}/quarkus4
-    - set-state: RUN.QUARKUS4_VIRTUAL_DIR ${{PROJ_REPO_DIR}}/quarkus4-virtual
     - set-state: RUN.BUILDS_DIR ${{PROJ_REPO_DIR}}/builds
     - set-state: RUN.ASYNC_PROFILER_DIR ${{BASE_DIR}}/${{ASYNC_PROFILER}}
 
@@ -298,7 +297,6 @@ scripts:
         "QUARKUS3_DIR : ${{QUARKUS3_DIR}}"
         "QUARKUS3_VIRTUAL_DIR : ${{QUARKUS3_VIRTUAL_DIR}}"
         "QUARKUS4_DIR : ${{QUARKUS4_DIR}}"
-        "QUARKUS4_VIRTUAL_DIR : ${{QUARKUS4_VIRTUAL_DIR}}"
         "RUNTIMECMDS: ${{RUNTIMECMDS}}"
 
   capture-repo-info:

@@ -231,8 +231,8 @@ The `--runtimes` option accepts one or more of the following values (comma-separ
 - `quarkus3-native` - [Quarkus 3](../../quarkus3) native executable
 - `quarkus4-jvm` - [Quarkus 4](../../quarkus4) on JVM
 - `quarkus4-leyden` - [Quarkus 4](../../quarkus4) on JVM with [Project Leyden](https://openjdk.org/projects/leyden/) (CDS/AOT)
-- `quarkus4-virtual` - [Quarkus 4](../../quarkus4-virtual) on JVM with virtual threads
-- `quarkus4-virtual-leyden` - [Quarkus 4](../../quarkus4-virtual) on JVM with virtual threads and [Project Leyden](https://openjdk.org/projects/leyden/) (CDS/AOT)
+- `quarkus4-virtual` - [Quarkus 4](../../quarkus4) on JVM with virtual threads
+- `quarkus4-virtual-leyden` - [Quarkus 4](../../quarkus4) on JVM with virtual threads and [Project Leyden](https://openjdk.org/projects/leyden/) (CDS/AOT)
 - `quarkus4-native` - [Quarkus 4](../../quarkus4) native executable
 - `spring3-jvm` - [Spring Boot 3](../../springboot3) on JVM
 - `spring3-leyden` - [Spring Boot 3](../../springboot3) on JVM with [Project Leyden](https://openjdk.org/projects/leyden/) (CDS/AOT)
