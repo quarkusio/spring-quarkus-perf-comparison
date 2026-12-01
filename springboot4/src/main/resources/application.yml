@@ -1,4 +1,8 @@
 spring:
+  profiles:
+    # Spring profiles selected at build time by Maven profiles (e.g. -Pvirtual adds "virtual"), see pom.xml
+    # include (rather than active) adds to any profiles activated at run time instead of being replaced by them
+    include: "@build.spring.profiles@"
   datasource:
     username: fruits
     password: fruits

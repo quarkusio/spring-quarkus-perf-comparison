@@ -8,8 +8,8 @@ Performance benchmarking suite comparing Spring Boot and Quarkus frameworks. The
 
 | Module | Framework | Notes |
 |--------|-----------|-------|
-| `springboot3/` | Spring Boot 3.x (3.5.x) | Tomcat, Spring Data JPA |
-| `springboot4/` | Spring Boot 4.x | |
+| `springboot3/` | Spring Boot 3.x (3.5.x) | Tomcat, Spring Data JPA. Also the virtual threads variant: build with `-Pvirtual` (activates the `virtual` Spring profile) |
+| `springboot4/` | Spring Boot 4.x | Also the virtual threads variant: build with `-Pvirtual` (activates the `virtual` Spring profile) |
 | `quarkus3/` | Quarkus 3.x (3.32.x) | RESTEasy, Hibernate ORM Panache |
 | `quarkus3-virtual/` | Quarkus 3.x | Virtual threads variant |
 | `quarkus3-spring-compatibility/` | Quarkus 3.x | Uses Quarkus Spring compatibility layer (converted from `springboot3`) |

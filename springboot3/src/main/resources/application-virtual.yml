@@ -1,0 +1,5 @@
+# Active when the application is built with the "virtual" Maven profile (-Pvirtual), see pom.xml
+spring:
+  threads:
+    virtual:
+      enabled: true

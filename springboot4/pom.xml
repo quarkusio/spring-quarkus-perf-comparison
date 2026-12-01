@@ -16,6 +16,8 @@
 	<properties>
 		<java.version>21</java.version>
 		<spring-boot.version>4.2.0</spring-boot.version>
+		<!-- Spring profiles baked into the packaged application.yml (spring.profiles.include). Set by Maven profiles such as "virtual" -->
+		<build.spring.profiles></build.spring.profiles>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -125,4 +127,32 @@
 			</plugin>
 		</plugins>
 	</build>
+	<profiles>
+		<profile>
+			<!-- Runs the application on virtual threads (see application-virtual.yml) -->
+			<id>virtual</id>
+			<activation>
+				<property>
+					<name>virtual</name>
+				</property>
+			</activation>
+			<properties>
+				<!-- Baked into the packaged application.yml, so a plain java -jar runs with the virtual Spring profile -->
+				<build.spring.profiles>virtual</build.spring.profiles>
+			</properties>
+			<build>
+				<plugins>
+					<plugin>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<systemPropertyVariables>
+								<!-- src/test/resources/application.yml shadows the packaged one, so pass the profile to the tests directly -->
+								<spring.profiles.include>${build.spring.profiles}</spring.profiles.include>
+							</systemPropertyVariables>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 </project>
