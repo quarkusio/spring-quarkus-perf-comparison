@@ -52,8 +52,10 @@ To ensure fair like-for-like comparisons, all modules conform to a shared specif
 This project contains the following modules:
 - [springboot3](springboot3)
     - A Spring Boot 3.x version of the application
+    - Also used for the Spring Boot 3.x Virtual Threads runs: building with the `virtual` Maven profile (`-Pvirtual`) runs the application on virtual threads (see [springboot3/README.md](springboot3/README.md))
 - [springboot4](springboot4)
     - A Spring Boot 4.x version of the application
+    - Also used for the Spring Boot 4.x Virtual Threads runs: building with the `virtual` Maven profile (`-Pvirtual`) runs the application on virtual threads (see [springboot4/README.md](springboot4/README.md))
 - [quarkus3](quarkus3)
     - A Quarkus 3.x version of the application
 - [quarkus3-virtual](quarkus3-virtual)
