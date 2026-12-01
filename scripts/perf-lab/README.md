@@ -64,11 +64,11 @@ The script also has 3 dependencies that need to be resolved before it can be run
 | `--drop-fs-caches` | | Purge/drop OS filesystem caches between iterations | |
 | `--extra-qdup-args` | `<EXTRA_QDUP_ARGS>` | Any extra arguments that need to be passed to qDup ahead of the qDup scripts<br/>**NOTE:** This is an advanced option. Make sure you know what you are doing when using it. | |
 | `--graalvm-home` | `<GRAALVM_HOME>` | Path to a locally installed GraalVM/Mandrel distribution<br/>If set, this takes precedence over `--graalvm-version` | |
-| `--graalvm-version` | `<GRAALVM_VERSION>` | The GraalVM version to use if running any native tests (from SDKMAN)<br/>Ignored if `--graalvm-home` is set | `25.0.2-graalce` |
+| `--graalvm-version` | `<GRAALVM_VERSION>` | The GraalVM version to use if running any native tests (from SDKMAN)<br/>Ignored if `--graalvm-home` is set | `25.6.5.1-graalce` |
 | `--host` | `<HOST>` | The HOST to run the benchmarks on<br/>`LOCAL` is a keyword that can be used to run everything on the local machine | `LOCAL` |
 | `--iterations` | `<ITERATIONS>` | The number of iterations to run each test | `3` |
 | `--java-home` | `<JAVA_HOME>` | Path to a locally installed Java distribution<br/>If set, this takes precedence over `--java-version` | |
-| `--java-version` | `<JAVA_VERSION>` | The Java version to use (from SDKMAN)<br/>Ignored if `--java-home` is set | `25.0.3-tem` |
+| `--java-version` | `<JAVA_VERSION>` | The Java version to use (from SDKMAN)<br/>Ignored if `--java-home` is set | `25.0.5.1+2-tem` |
 | `--jvm-args` | `<JVM_ARGS>` | Any runtime JVM args to be passed to the apps | |
 | `--jvm-memory` | `<JVM_MEMORY>` | JVM Memory setting (i.e. -Xmx -Xmn -Xms) | `-Xms512m -Xmx512m` |
 | `--native-quarkus-build-options` | `<NATIVE_QUARKUS_OPTS>` | Native build options to be passed to Quarkus native build process | |

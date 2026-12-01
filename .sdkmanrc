@@ -1,0 +1,5 @@
+# Enable auto-env through the sdkman_auto_env config
+# Add key=value pairs of SDKs to use below
+
+# Java version used to build and run the project from the command line
+java=21.0.13.1+2-tem

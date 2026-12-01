@@ -257,8 +257,8 @@ cd scripts/perf-lab
 BRANCH=ootb
 REPO=https://github.com/quarkusio/spring-quarkus-perf-comparison.git
 QDUP_USER=jenkins
-./run-benchmarks.sh --repo-branch $BRANCH --scenario tuned --output-dir run --graalvm-version 25.0.2-graalce \
-  --host 127.0.0.1 --iterations 1 --java-version 25.0.2-tem --repo-url $REPO --profiler none \
+./run-benchmarks.sh --repo-branch $BRANCH --scenario tuned --output-dir run --graalvm-version 25.6.5.1-graalce \
+  --host 127.0.0.1 --iterations 1 --java-version 25.0.5.1+2-tem --repo-url $REPO --profiler none \
   --quarkus3-version 3.40.1.2 --quarkus4-version 4.0.0.CR1 --springboot3-version 3.5.16 --springboot4-version 4.1.2 --user $QDUP_USER \
   --wait-time 30 --run-identifier local-1 --drop-fs-caches \
   --jvm-args "-XX:+UseNUMA -Dserver.tomcat.threads.max=50 -Dserver.tomcat.threads.min-spare=50" \
