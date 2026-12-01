@@ -28,3 +28,18 @@ quarkus:
       password: fruits
       jdbc:
         url: jdbc:postgresql://localhost:5432/fruits
+
+# Activated by building with the "virtual" Maven profile (./mvnw package -Pvirtual),
+# which builds with quarkus.profile=prod,virtual (the default runtime profile of the packaged app)
+"%virtual":
+  quarkus:
+    rest:
+      blocking:
+        signatures:
+          execution:
+            # Run all blocking REST endpoints on virtual threads (build-time property)
+            mode: virtual-thread
+    vertx:
+      # with loom, 1 event loop is like a poller managing virtual threads
+      # See https://github.com/quarkusio/spring-quarkus-perf-comparison/pull/479
+      event-loops-pool-size: 1

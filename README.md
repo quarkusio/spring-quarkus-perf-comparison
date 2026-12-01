@@ -62,8 +62,7 @@ This project contains the following modules:
     - A Quarkus 3.x version of the application using the Spring compatibility layer. You can also recreate this application from the spring application using [a few manual steps](spring-conversion.md) or by running the automated [`spring-conversion.sh`](scripts/spring-conversion.sh) script.
 - [quarkus4](quarkus4)
     - A Quarkus 4.x version of the application
-- [quarkus4-virtual](quarkus4-virtual)
-    - A Quarkus 4.x version of the application using Virtual Threads
+    - Also used for the Quarkus 4.x Virtual Threads runs: building with the `virtual` Maven profile (`-Pvirtual`) runs all blocking REST endpoints on virtual threads (see [quarkus4/README.md](quarkus4/README.md))
 - [quarkus4-spring4-compatibility](quarkus4-spring4-compatibility)
     - A Quarkus 4.x version of the application (derived from [springboot4](springboot4)) using the Spring compatibility layer. It is recreated with `scripts/spring-conversion.sh quarkus4-spring4-compatibility` (see [spring-conversion.md](spring-conversion.md)).
  

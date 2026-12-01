@@ -153,5 +153,38 @@
         <quarkus.package.jar.enabled>false</quarkus.package.jar.enabled>
       </properties>
     </profile>
+    <profile>
+      <!-- Runs all blocking REST endpoints on virtual threads (see the %virtual section of application.yml) -->
+      <id>virtual</id>
+      <activation>
+        <property>
+          <name>virtual</name>
+        </property>
+      </activation>
+      <properties>
+        <!-- The build-time profile becomes the packaged application's default runtime profile -->
+        <quarkus.profile>prod,virtual</quarkus.profile>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <systemPropertyVariables>
+                <quarkus.test.profile>test,virtual</quarkus.test.profile>
+              </systemPropertyVariables>
+            </configuration>
+          </plugin>
+          <plugin>
+            <artifactId>maven-failsafe-plugin</artifactId>
+            <configuration>
+              <systemPropertyVariables>
+                <quarkus.test.integration-test-profile>prod,virtual</quarkus.test.integration-test-profile>
+              </systemPropertyVariables>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
   </profiles>
 </project>

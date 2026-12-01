@@ -20,7 +20,6 @@ updates:
       - /quarkus3-virtual
       - /quarkus4
       - /quarkus4-spring4-compatibility
-      - /quarkus4-virtual
       - /springboot3
       - /springboot4
     schedule:
@@ -64,7 +63,6 @@ updates:
       - /quarkus3-virtual
       - /quarkus4
       - /quarkus4-spring4-compatibility
-      - /quarkus4-virtual
       - /springboot3
       - /springboot4
     target-branch: ootb
