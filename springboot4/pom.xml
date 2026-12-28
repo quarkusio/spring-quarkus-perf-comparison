@@ -15,7 +15,7 @@
 	<description>Spring Boot 4 example</description>
 	<properties>
 		<java.version>21</java.version>
-		<spring-boot.version>4.2.0</spring-boot.version>
+		<spring-boot.version>4.2.1</spring-boot.version>
 		<otel.version>2.34.0-alpha</otel.version>
 		<datasource.micrometer.version>2.3.1</datasource.micrometer.version>
 		<!-- Spring profiles baked into the packaged application.yml (spring.profiles.include). Set by Maven profiles such as "virtual" -->
